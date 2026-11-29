@@ -232,6 +232,30 @@ public class SeleccionArmas : MonoBehaviour
         }
     }
 
+    private string ObtenerNombreVisible(string nombreInterno)
+    {
+        switch (nombreInterno)
+        {
+            case "Pistola":
+                return "Soplete";
+
+            case "Escopeta":
+                return "Rodillo";
+
+            case "SMG":
+                return "Espátula";
+
+            case "Rifle":
+                return "Sartén";
+
+            case "Sniper":
+                return "Cucharón";
+
+            default:
+                return nombreInterno;
+        }
+    }
+
     private void ActualizarInterfaz()
     {
         int dineroDisponible = dineroJugador != null
@@ -268,24 +292,32 @@ public class SeleccionArmas : MonoBehaviour
 
                 if (textoBoton != null)
                 {
-                    string estado = desbloqueada
-                        ? " [COMPRADA]"
-                        : "";
+                    // Nombre visible para la interfaz.
+                    // Se conservan los nombres internos originales para
+                    // no afectar las compras, desbloqueos ni la búsqueda.
+                    string nombreVisible = ObtenerNombreVisible(opcion.nombre);
 
-                    string seleccion = seleccionada
-                        ? "[SELECCIONADA] "
-                        : "";
-
-                    string precio = desbloqueada
-                        ? "Gratis"
-                        : "$" + Mathf.Max(0, opcion.precio);
-
-                    textoBoton.text =
-                        seleccion +
-                        opcion.nombre +
-                        estado +
-                        " - " +
-                        precio;
+                    if (seleccionada)
+                    {
+                        // Si se selecciona un arma ya comprada, indicar selección.
+                        // Si todavía no está desbloqueada, indicar compra.
+                        textoBoton.text = desbloqueada
+                            ? "SELECCIONANDO " + nombreVisible
+                            : "COMPRANDO " + nombreVisible;
+                    }
+                    else if (desbloqueada)
+                    {
+                        // Las armas compradas muestran solamente su nombre.
+                        textoBoton.text = nombreVisible;
+                    }
+                    else
+                    {
+                        // Las armas no compradas muestran su precio.
+                        textoBoton.text =
+                            nombreVisible +
+                            " - $" +
+                            Mathf.Max(0, opcion.precio);
+                    }
                 }
 
                 opcion.boton.interactable = !seleccionConfirmada;

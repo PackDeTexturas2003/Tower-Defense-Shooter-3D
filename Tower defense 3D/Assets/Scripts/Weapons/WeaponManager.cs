@@ -9,6 +9,21 @@ public class WeaponManager : MonoBehaviour
     [SerializeField] private Weapon[] armas;
     [SerializeField] private int armaInicial = 0;
 
+    [Header("Modelos 3D de las armas")]
+    [Tooltip("Objeto padre llamado Arma. Los modelos 3D deben ser hijos de este objeto.")]
+    [SerializeField] private GameObject objetoArmaGenerico;
+
+    [Tooltip("Arrastra aqui los objetos HIJOS de Arma. No uses Prefabs de Project.")]
+    [SerializeField] private GameObject modeloPistola;
+    [SerializeField] private GameObject modeloEscopeta;
+    [SerializeField] private GameObject modeloSMG;
+    [SerializeField] private GameObject modeloRifle;
+    [SerializeField] private GameObject modeloSniper;
+    [SerializeField] private GameObject modeloRPG;
+
+    private GameObject[] modelosArmas;
+    private Renderer[] renderersArmaGenerica;
+
     [Header("Audio")]
     [SerializeField] private SFXManager sfxManager;
 
@@ -25,6 +40,26 @@ public class WeaponManager : MonoBehaviour
             : new Weapon[0];
 
         DesactivarTodasLasArmas();
+
+        modelosArmas = new GameObject[]
+        {
+            modeloPistola,
+            modeloEscopeta,
+            modeloSMG,
+            modeloRifle,
+            modeloSniper,
+            modeloRPG
+        };
+
+        if (objetoArmaGenerico != null)
+        {
+            // Solo se obtienen los Renderer del objeto Arma, no los de sus hijos.
+            // Asi podemos ocultar el cuadrado sin desactivar los modelos hijos.
+            renderersArmaGenerica = objetoArmaGenerico.GetComponents<Renderer>();
+        }
+
+        DesactivarTodosLosModelos();
+        MostrarArmaGenerica(true);
     }
 
     private void Start()
@@ -43,6 +78,42 @@ public class WeaponManager : MonoBehaviour
         ManejarDisparo();
     }
 
+    private void DesactivarTodosLosModelos()
+    {
+        if (modelosArmas == null)
+            return;
+
+        foreach (GameObject modelo in modelosArmas)
+        {
+            if (modelo != null)
+                modelo.SetActive(false);
+        }
+    }
+
+    // Desactiva el componente del arma sin apagar el objeto Arma
+    // ni sus modelos hijos cuando el componente Weapon esta en ese
+    // mismo objeto o en uno de sus padres.
+    private void CambiarEstadoArma(Weapon arma, bool activo)
+    {
+        if (arma == null)
+            return;
+
+        bool esPadreDelModeloGenerico =
+            objetoArmaGenerico != null &&
+            (objetoArmaGenerico.transform == arma.transform ||
+             objetoArmaGenerico.transform.IsChildOf(arma.transform));
+
+        if (esPadreDelModeloGenerico)
+        {
+            // No desactivar el GameObject: contiene el soporte visual.
+            arma.enabled = activo;
+        }
+        else
+        {
+            arma.gameObject.SetActive(activo);
+        }
+    }
+
     private void DesactivarTodasLasArmas()
     {
         if (armasOriginales == null)
@@ -51,7 +122,71 @@ public class WeaponManager : MonoBehaviour
         foreach (Weapon arma in armasOriginales)
         {
             if (arma != null)
-                arma.gameObject.SetActive(false);
+                CambiarEstadoArma(arma, false);
+        }
+    }
+
+    private void ActualizarModeloVisual(Weapon arma)
+    {
+        DesactivarTodosLosModelos();
+
+        if (arma == null || modelosArmas == null)
+        {
+            MostrarArmaGenerica(false);
+            return;
+        }
+
+        GameObject modelo = null;
+
+        switch (arma.TipoMunicion)
+        {
+            case AmmoType.Pistola:
+                modelo = modelosArmas[0];
+                break;
+            case AmmoType.Shotgun:
+                modelo = modelosArmas[1];
+                break;
+            case AmmoType.SMG:
+                modelo = modelosArmas[2];
+                break;
+            case AmmoType.Rifle:
+                modelo = modelosArmas[3];
+                break;
+            case AmmoType.Sniper:
+                modelo = modelosArmas[4];
+                break;
+            case AmmoType.RPG:
+                modelo = modelosArmas[5];
+                break;
+        }
+
+        bool tieneModelo3D = modelo != null;
+
+        if (tieneModelo3D)
+        {
+            modelo.SetActive(true);
+            MostrarArmaGenerica(false);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "WeaponManager: falta asignar el modelo 3D para " +
+                arma.TipoMunicion + ". Se mostrara el objeto generico Arma."
+            );
+
+            MostrarArmaGenerica(true);
+        }
+    }
+
+    private void MostrarArmaGenerica(bool mostrar)
+    {
+        if (renderersArmaGenerica == null)
+            return;
+
+        foreach (Renderer rendererArma in renderersArmaGenerica)
+        {
+            if (rendererArma != null)
+                rendererArma.enabled = mostrar;
         }
     }
 
@@ -197,7 +332,8 @@ public class WeaponManager : MonoBehaviour
         armaActual = armas[indice];
         indiceArmaActual = indice;
 
-        armaActual.gameObject.SetActive(true);
+        CambiarEstadoArma(armaActual, true);
+        ActualizarModeloVisual(armaActual);
         avisoSinMunicionReproducido = false;
 
         Debug.Log("Arma equipada: " + armaActual.nombreArma);
