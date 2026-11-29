@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: -0.798764
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.x
@@ -42,7 +42,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.6016445
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.z
@@ -145,8 +145,8 @@ MonoBehaviour:
   duracionColor: 0.15
   duracionMuerte: 0.3
   sfxManager: {fileID: 0}
-  sonidoMuerte: {fileID: 8300000, guid: fd452f8c3f3fe92439a50a21628572f5, type: 3}
-  volumenSonidoMuerte: 3
+  sonidoMuerte: {fileID: 8300000, guid: f9b9994c248345244a759c36cb7439fc, type: 3}
+  volumenSonidoMuerte: 5
   distanciaMinimaAudio: 2
   distanciaMaximaAudio: 25
   dropsMunicion:
