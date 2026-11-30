@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -10,11 +11,14 @@ public class EnemyProjectile : MonoBehaviour
     private float tiempoVida;
 
     private Rigidbody rb;
+    private Collider[] collidersProyectil;
     private bool impacto;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        collidersProyectil = GetComponents<Collider>();
+
         rb.useGravity = false;
         rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
     }
@@ -44,14 +48,38 @@ public class EnemyProjectile : MonoBehaviour
         rb.linearVelocity = direccion * velocidad;
     }
 
+    // Buscar el tag en el objeto y sus padres.
+    private Transform BuscarObjetivoPorTag(Transform objeto)
+    {
+        Transform actual = objeto;
+
+        while (actual != null)
+        {
+            if (actual.CompareTag("Objetivo") ||
+                actual.CompareTag("Player"))
+            {
+                return actual;
+            }
+
+            actual = actual.parent;
+        }
+
+        return null;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision != null)
-            ProcesarImpacto(collision.collider);
+        if (collision == null || impacto)
+            return;
+
+        ProcesarImpacto(collision.collider);
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        if (impacto || other == null)
+            return;
+
         ProcesarImpacto(other);
     }
 
@@ -60,67 +88,89 @@ public class EnemyProjectile : MonoBehaviour
         if (impacto || objetivo == null)
             return;
 
-        Debug.Log(
-            "PROYECTIL ENEMIGO CHOCO CON: " + objetivo.name +
-            " | Objeto padre: " + objetivo.transform.root.name
-        );
+        // Buscar solamente objetos con los tags permitidos.
+        Transform objetivoValido =
+            BuscarObjetivoPorTag(objetivo.transform);
 
-        // Ignorar cualquier parte de un enemigo.
-        if (objetivo.GetComponentInParent<EnemyController>() != null)
-            return;
-
-        // Ignorar las zonas de colocacion de torretas.
-        Transform actual = objetivo.transform;
-        while (actual != null)
+        // Ignorar todo lo que no sea Objetivo o Player.
+        if (objetivoValido == null)
         {
-            if (actual.name.StartsWith("ZonaTorre"))
+            // Evitar que las colisiones normales detengan el proyectil.
+            if (!objetivo.isTrigger)
             {
-                Debug.Log("PROYECTIL IGNORO ZONA DE COLOCACION: " + actual.name);
-                return;
+                foreach (Collider col in collidersProyectil)
+                {
+                    if (col != null)
+                    {
+                        Physics.IgnoreCollision(
+                            col,
+                            objetivo,
+                            true
+                        );
+                    }
+                }
             }
 
-            actual = actual.parent;
-        }
-
-        // Dañar al jugador.
-        PlayerHealth vidaJugador = objetivo.GetComponentInParent<PlayerHealth>();
-        if (vidaJugador != null)
-        {
-            impacto = true;
-            vidaJugador.RecibirDanio(dano);
-            Debug.Log("PROYECTIL ENEMIGO IMPACTO AL JUGADOR | Dano: " + dano);
-            Destroy(gameObject);
-            return;
-        }
-
-        // Dañar torretas.
-        TurretHealth vidaTorreta = objetivo.GetComponentInParent<TurretHealth>();
-        if (vidaTorreta != null)
-        {
-            impacto = true;
-            vidaTorreta.RecibirDanio(dano);
             Debug.Log(
-                "PROYECTIL ENEMIGO IMPACTO UNA TORRETA: " +
-                vidaTorreta.gameObject.name + " | Dano: " + dano
+                "PROYECTIL IGNORO: " + objetivo.name +
+                " | Layer: " +
+                LayerMask.LayerToName(objetivo.gameObject.layer)
             );
-            Destroy(gameObject);
+
             return;
         }
 
-        // Dañar el nucleo/objetivo.
-        ObjectiveHealth vidaObjetivo = objetivo.GetComponentInParent<ObjectiveHealth>();
-        if (vidaObjetivo != null)
+        // Buscar el componente de vida.
+        PlayerHealth vidaJugador =
+            objetivoValido.GetComponentInParent<PlayerHealth>();
+
+        IDamageable vidaObjetivo =
+            objetivoValido.GetComponentInParent<IDamageable>();
+
+        // Comprobar que el objetivo pueda recibir daño.
+        if (vidaJugador == null && vidaObjetivo == null)
         {
-            impacto = true;
-            vidaObjetivo.RecibirDanio(dano);
-            Debug.Log("PROYECTIL ENEMIGO IMPACTO AL OBJETIVO | Dano: " + dano);
-            Destroy(gameObject);
+            Debug.LogWarning(
+                "EL OBJETIVO TIENE TAG VALIDO PERO NO TIENE VIDA: " +
+                objetivoValido.name
+            );
+
             return;
         }
 
-        // Cualquier otro collider es un obstaculo.
         impacto = true;
-        Debug.Log("PROYECTIL ENEMIGO IMPACTO UN OBSTACULO: " + objetivo.name);
+
+        // Aplicar daño al jugador.
+        if (objetivoValido.CompareTag("Player") &&
+            vidaJugador != null)
+        {
+            vidaJugador.RecibirDanio(dano);
+
+            Debug.Log(
+                "PROYECTIL DAÑO AL JUGADOR: " +
+                dano
+            );
+        }
+        else if (vidaObjetivo != null)
+        {
+            vidaObjetivo.RecibirDanio(dano);
+
+            Debug.Log(
+                "PROYECTIL DAÑO AL OBJETIVO: " +
+                objetivoValido.name +
+                " | Daño: " + dano
+            );
+        }
+        else if (vidaJugador != null)
+        {
+            vidaJugador.RecibirDanio(dano);
+
+            Debug.Log(
+                "PROYECTIL DAÑO AL JUGADOR: " +
+                dano
+            );
+        }
+
         Destroy(gameObject);
     }
 }

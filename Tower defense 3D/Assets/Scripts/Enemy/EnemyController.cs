@@ -59,6 +59,16 @@ public class EnemyController : MonoBehaviour
     [SerializeField]
     private string tagTorreta = "Torreta";
 
+    [Header("Cambio de objetivo para enemigos cuerpo a cuerpo")]
+    [SerializeField, Min(0.1f)]
+    private float intervaloComprobarRutaJugador = 0.5f;
+
+    [SerializeField, Min(0.1f)]
+    private float radioBuscarNavMeshJugador = 2f;
+
+    private float siguienteComprobacionRutaJugador;
+    private bool jugadorAlcanzable = true;
+
     // =========================================
     // ATAQUE A DISTANCIA
     // =========================================
@@ -442,10 +452,44 @@ public class EnemyController : MonoBehaviour
 
     private void ActualizarObjetivoActual()
     {
-        // Enemigos que persiguen al jugador.
+        // Los enemigos configurados para perseguir al jugador
+        // mantienen ese objetivo si son de distancia.
         if (tipoObjetivo == TipoObjetivo.Jugador)
         {
-            objetivoActual = jugador;
+            // El cambio automático de objetivo solo se aplica
+            // a enemigos cuerpo a cuerpo.
+            if (tipoAtaque != TipoAtaque.CuerpoACuerpo)
+            {
+                objetivoActual = jugador;
+                return;
+            }
+
+            // Si el jugador no existe, buscar torreta y después núcleo.
+            if (jugador == null)
+            {
+                CambiarATorretaONucleo();
+                return;
+            }
+
+            // Comprobar la ruta periódicamente para no calcularla
+            // en cada frame.
+            if (Time.time >= siguienteComprobacionRutaJugador)
+            {
+                siguienteComprobacionRutaJugador =
+                    Time.time + Mathf.Max(0.1f, intervaloComprobarRutaJugador);
+
+                jugadorAlcanzable = PuedeAlcanzarAlJugador();
+            }
+
+            if (jugadorAlcanzable)
+            {
+                objetivoActual = jugador;
+                return;
+            }
+
+            // Si no existe una ruta al jugador, priorizar la torreta
+            // activa más cercana. Si no hay torretas, ir al núcleo.
+            CambiarATorretaONucleo();
             return;
         }
 
@@ -483,6 +527,81 @@ public class EnemyController : MonoBehaviour
         }
 
         objetivoActual = objetivoPrincipal;
+    }
+
+    // Comprueba si existe una ruta completa desde el enemigo
+    // hasta una posición cercana al jugador en el NavMesh.
+    private bool PuedeAlcanzarAlJugador()
+    {
+        if (jugador == null)
+            return false;
+
+        if (agent == null || !agent.enabled || !agent.isOnNavMesh)
+            return false;
+
+        NavMeshHit hitJugador;
+
+        if (!NavMesh.SamplePosition(
+            jugador.position,
+            out hitJugador,
+            radioBuscarNavMeshJugador,
+            agent.areaMask))
+        {
+            return false;
+        }
+
+        NavMeshPath ruta = new NavMeshPath();
+
+        if (!agent.CalculatePath(hitJugador.position, ruta))
+            return false;
+
+        if (ruta.status != NavMeshPathStatus.PathComplete)
+            return false;
+
+        // Aunque el NavMesh encuentre una ruta cercana, la posicion
+        // muestreada puede quedar fuera del espacio real donde esta el
+        // jugador (por ejemplo, debajo de una mesa). Comprobar tambien
+        // si un obstaculo bloquea directamente el acceso al jugador.
+        if (capasObstaculos.value != 0)
+        {
+            Vector3 origen = transform.position + Vector3.up * 0.8f;
+            Vector3 destino = jugador.position + Vector3.up * 0.8f;
+            Vector3 direccion = destino - origen;
+            float distancia = direccion.magnitude;
+
+            if (distancia > 0.01f && Physics.Raycast(
+                origen,
+                direccion.normalized,
+                distancia,
+                capasObstaculos,
+                QueryTriggerInteraction.Ignore))
+            {
+                Debug.Log(
+                    gameObject.name +
+                    " no tiene acceso directo al jugador: un obstaculo bloquea el paso. Cambiando de objetivo."
+                );
+
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Busca la torreta activa más cercana; si no encuentra ninguna,
+    // utiliza el objetivo principal.
+    private void CambiarATorretaONucleo()
+    {
+        torretaObjetivoActual = BuscarTorretaVivaMasCercana();
+
+        if (torretaObjetivoActual != null)
+        {
+            objetivoActual = torretaObjetivoActual;
+        }
+        else
+        {
+            objetivoActual = objetivoPrincipal;
+        }
     }
 
     // Busca la torreta activa m�s cercana al enemigo.

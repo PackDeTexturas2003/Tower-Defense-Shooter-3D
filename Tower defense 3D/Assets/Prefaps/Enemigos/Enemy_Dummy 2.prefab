@@ -165,7 +165,7 @@ MonoBehaviour:
   duracionColor: 0.15
   duracionMuerte: 0.3
   sfxManager: {fileID: 0}
-  sonidoMuerte: {fileID: 8300000, guid: f9b9994c248345244a759c36cb7439fc, type: 3}
+  sonidoMuerte: {fileID: 8300000, guid: d895679548074914695e4917333383bc, type: 3}
   volumenSonidoMuerte: 5
   distanciaMinimaAudio: 2
   distanciaMaximaAudio: 25
@@ -211,6 +211,8 @@ MonoBehaviour:
   objetivo: {fileID: 0}
   radioDeteccionJugador: 10
   tagTorreta: Torreta
+  intervaloComprobarRutaJugador: 0.5
+  radioBuscarNavMeshJugador: 2
   proyectilPrefab: {fileID: 7124999045809931207, guid: 89182e63b8705f94cb0a5defddad9f16, type: 3}
   puntoDisparo: {fileID: 7422942116917783793}
   radioDisparo: 10

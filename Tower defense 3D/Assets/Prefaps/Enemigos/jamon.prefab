@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.69009286
+      value: -0.9887971
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.x
@@ -42,7 +42,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.72372085
+      value: 0.1492657
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a273a67252ab2e14da80305847bc36d7, type: 3}
       propertyPath: m_LocalRotation.z
@@ -191,6 +191,8 @@ MonoBehaviour:
   objetivo: {fileID: 0}
   radioDeteccionJugador: 0
   tagTorreta: Torreta
+  intervaloComprobarRutaJugador: 0.5
+  radioBuscarNavMeshJugador: 2
   proyectilPrefab: {fileID: 0}
   puntoDisparo: {fileID: 0}
   radioDisparo: 10

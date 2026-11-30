@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public abstract class Health : MonoBehaviour, IDamageable
@@ -17,12 +18,18 @@ public abstract class Health : MonoBehaviour, IDamageable
 
     public virtual void RecibirDanio(float cantidad)
     {
+        if (vidaActual <= 0)
+            return;
+
         vidaActual -= cantidad;
 
         if (vidaActual < 0)
             vidaActual = 0;
 
-        Debug.Log($"{gameObject.name} recibió {cantidad} de daño. Vida: {vidaActual}");
+        Debug.Log(
+            $"{gameObject.name} recibió {cantidad} de daño. " +
+            $"Vida: {vidaActual}"
+        );
 
         if (vidaActual <= 0)
         {

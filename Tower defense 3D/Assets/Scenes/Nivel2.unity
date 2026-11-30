@@ -12652,6 +12652,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.48
       objectReference: {fileID: 0}
+    - target: {fileID: 7454443568800923991, guid: 2411b3a1be63239429cebe6640ab9d64, type: 3}
+      propertyPath: m_Radius
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7532536673036086153, guid: 2411b3a1be63239429cebe6640ab9d64, type: 3}
       propertyPath: m_LocalPosition.x
       value: -58.13
@@ -29016,6 +29020,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6036699488628413505, guid: 03ca327ebdfacec4db65d7b602ee3c84, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1987799321}
+    - targetCorrespondingSourceObject: {fileID: 6036699488628413505, guid: 03ca327ebdfacec4db65d7b602ee3c84, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1987799322}
   m_SourcePrefab: {fileID: 100100000, guid: 03ca327ebdfacec4db65d7b602ee3c84, type: 3}
 --- !u!1 &1987799319 stripped
 GameObject:
@@ -29041,6 +29048,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveHealth
   vidaMaxima: 100
   gameOverManager: {fileID: 0}
+--- !u!64 &1987799322
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987799319}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5495902117074765545, guid: 46870a140475696469a465666e5e1595, type: 3}
 --- !u!1 &2007872849
 GameObject:
   m_ObjectHideFlags: 0

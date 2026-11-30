@@ -172,6 +172,8 @@ MonoBehaviour:
   objetivo: {fileID: 0}
   radioDeteccionJugador: 0
   tagTorreta: Torreta
+  intervaloComprobarRutaJugador: 0.5
+  radioBuscarNavMeshJugador: 2
   proyectilPrefab: {fileID: 0}
   puntoDisparo: {fileID: 0}
   radioDisparo: 10
@@ -213,7 +215,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1.68, z: 0}
 --- !u!195 &792252025135427982
 NavMeshAgent:
   m_ObjectHideFlags: 0
