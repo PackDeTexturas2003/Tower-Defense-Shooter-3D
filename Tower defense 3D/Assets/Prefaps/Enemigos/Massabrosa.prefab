@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.63
+      value: 1.769
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       propertyPath: m_LocalPosition.z
@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3663323392994555526, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.38
+      value: -1.68
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       propertyPath: m_Name
@@ -80,83 +80,34 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -2450279845530891435}
+      addedObject: {fileID: -2672390365054845307}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -679297497765997452}
+      addedObject: {fileID: 1305806409420281863}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -5044770846640419522}
+      addedObject: {fileID: -8322963807697115907}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4577253455485926537}
+      addedObject: {fileID: 1651847228367645558}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6500428695365783306}
   m_SourcePrefab: {fileID: 100100000, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
 --- !u!1 &7124999045809931207 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 08c0e774fe753854bb2cbd3958cb0974, type: 3}
   m_PrefabInstance: {fileID: 7935480189519314582}
   m_PrefabAsset: {fileID: 0}
---- !u!54 &-2450279845530891435
-Rigidbody:
+--- !u!33 &-2672390365054845307
+MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7124999045809931207}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 1
---- !u!114 &-679297497765997452
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7124999045809931207}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c77ccd71d523f34ba6a4f98bfded2d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
---- !u!135 &-5044770846640419522
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7124999045809931207}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.73
-  m_Center: {x: 0, y: 3.05, z: 0}
---- !u!23 &4577253455485926537
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1305806409420281863
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,7 +132,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -204,3 +155,63 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &-8322963807697115907
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7124999045809931207}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 3.06, z: 0}
+--- !u!54 &1651847228367645558
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7124999045809931207}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1
+--- !u!114 &-6500428695365783306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7124999045809931207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c77ccd71d523f34ba6a4f98bfded2d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile

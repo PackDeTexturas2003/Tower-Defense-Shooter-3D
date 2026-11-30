@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: jamon1.1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e05fa3089ae9eb84cb7a49356e4c5491, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: e05fa3089ae9eb84cb7a49356e4c5491, type: 3}
       propertyPath: m_Controller
       value: 
@@ -102,8 +106,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.95, y: 4.25, z: 3.41}
-  m_Center: {x: 0, y: 1.74, z: 0}
+  m_Size: {x: 1.95, y: 4.25, z: 1.6497955}
+  m_Center: {x: 0, y: 1.74, z: 0.1286354}
 --- !u!114 &6780170523736459848
 MonoBehaviour:
   m_ObjectHideFlags: 0

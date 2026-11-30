@@ -203,7 +203,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   data: {fileID: 11400000, guid: b980deeb7e0c44846b9df6e7f9cf8292, type: 2}
-  modeloVisual: {fileID: 0}
+  modeloVisual: {fileID: 7422942116917783793}
   rotacionYModelo: 0
   velocidadRotacionModelo: 12
   tipoAtaque: 1
@@ -221,7 +221,7 @@ MonoBehaviour:
   precisionParaDisparar: 0.9
   capasObstaculos:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   distanciaBusqueda: 5
   cantidadPosicionesBusqueda: 16
   alturaRaycast: 1.2

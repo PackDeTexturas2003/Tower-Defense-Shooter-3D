@@ -143,7 +143,7 @@ MonoBehaviour:
   duracionColor: 0.15
   duracionMuerte: 0.3
   sfxManager: {fileID: 0}
-  sonidoMuerte: {fileID: 8300000, guid: f9b9994c248345244a759c36cb7439fc, type: 3}
+  sonidoMuerte: {fileID: 8300000, guid: 94d1993e86aa52b49a455ddaa6ba7706, type: 3}
   volumenSonidoMuerte: 5
   distanciaMinimaAudio: 2
   distanciaMaximaAudio: 25
