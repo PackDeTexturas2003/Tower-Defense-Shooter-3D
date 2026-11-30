@@ -36830,7 +36830,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b21457a0f4cbb294cac30dfd9e521d23, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -49580,6 +49580,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 49b01f8bee0400f42a17e6be77f6759c, type: 3}
   - {fileID: 8300000, guid: 9fd58a7cfc377c14e97ffa28036bb922, type: 3}
   audioSource: {fileID: 1872705857}
+  volumenVoz: 2
   esperaAntesPanel9: 5
   movimiento: {fileID: 2116711667}
   esquive: {fileID: 2116711673}

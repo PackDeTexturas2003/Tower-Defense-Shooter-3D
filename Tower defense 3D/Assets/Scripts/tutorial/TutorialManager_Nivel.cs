@@ -17,6 +17,10 @@ public class TutorialManager_Nivel : MonoBehaviour
     [Header("AudioSource")]
     [SerializeField] private AudioSource audioSource;
 
+    [Header("Volumen de las voces del tutorial")]
+    [Range(0f, 2f)]
+    [SerializeField] private float volumenVoz = 2f;
+
     [Header("Espera para mostrar el panel 9 después del primer enemigo")]
     [SerializeField] private float esperaAntesPanel9 = 7f;
 
@@ -67,6 +71,9 @@ public class TutorialManager_Nivel : MonoBehaviour
 
         audioSource.playOnAwake = false;
         audioSource.loop = false;
+        audioSource.volume = 1f;
+        audioSource.spatialBlend = 0f;
+        audioSource.mute = false;
     }
 
     private void Start()
@@ -214,6 +221,9 @@ public class TutorialManager_Nivel : MonoBehaviour
             audios[indice] != null)
         {
             audioSource.clip = audios[indice];
+            audioSource.volume = 1f;
+            audioSource.spatialBlend = 0f;
+            audioSource.mute = false;
             audioSource.Play();
         }
         else

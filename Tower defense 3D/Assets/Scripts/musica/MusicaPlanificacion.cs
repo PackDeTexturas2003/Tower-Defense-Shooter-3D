@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -13,7 +12,7 @@ public class MusicaPlanificacion : MonoBehaviour
 
     [Header("Configuración")]
     [Range(0f, 1f)]
-    [SerializeField] private float volumen = 0.7f;
+    [SerializeField] private float volumen = 0.4f;
 
     private AudioSource audioSource;
 
