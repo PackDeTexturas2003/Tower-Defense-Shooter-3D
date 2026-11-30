@@ -149,7 +149,7 @@ MonoBehaviour:
   - tipoMunicion: 5
     probabilidad: 10
     prefab: {fileID: 5979671794525995343, guid: ac23fb3e6b31eba4ba51986d8a1df1ae, type: 3}
-  dineroAlMorir: 50
+  dineroAlMorir: 15
   retrasoEntreSonidos: 0.12
 --- !u!114 &965799205244678002
 MonoBehaviour:

@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 37af4300df89d4c46a8ba4087d010aae, type: 2}
+  m_sharedMaterial: {fileID: -5515270187088978780, guid: 37af4300df89d4c46a8ba4087d010aae, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -512,6 +512,17 @@ MonoBehaviour:
   tagJugador: Player
   camaraJugador: {fileID: 0}
   mostrarVidaNumerica: 1
+  esObjetivo: 0
+  canvasHUD: {fileID: 0}
+  posicionHUDIzquierda: {fileID: 0}
+  posicionHUDDerecha: {fileID: 0}
+  escalaHUD: {x: 1, y: 1, z: 1}
+  detectarObstaculos: 1
+  capasObstaculos:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  margenVision: 0.02
+  velocidadTransicion: 8
 --- !u!1 &8203196797788207416
 GameObject:
   m_ObjectHideFlags: 0
